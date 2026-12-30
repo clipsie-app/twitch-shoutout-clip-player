@@ -1,0 +1,53 @@
+/* What OBS loads: a see-through page with one card in the middle. */
+html, body { margin: 0; height: 100%; overflow: hidden; background: transparent; }
+body { display: grid; place-items: center; font-size: min(2.03vw, 2.95vh); }
+
+/* The shoutout, one look per data-look. Everything in em: the box's font size decides (1280 x 880 at 26px). No color-mix(): older OBS versions. */
+.so { position: relative; box-sizing: border-box; width: 47.4em; font-family: "Manrope", system-ui, sans-serif; font-weight: 700; line-height: 1.25; color: #fff; visibility: hidden; opacity: 1; } /* no fade and no zoom on the way in: Twitch's player stops in a card that isn't fully visible */
+.so.is-on { visibility: visible; }
+.so.is-off { opacity: 0; transition: opacity .35s; }
+.so-face, .so-who, .so-side { transition: transform .6s cubic-bezier(.2, 1.6, .35, 1); }
+.so:not(.is-on) .so-bar .so-face { transform: scale(.2); }
+.so:not(.is-on) .so-who { transform: translateX(-1.5em); }
+.so:not(.is-on) .so-side { transform: translateX(2em); }
+.so [hidden] { display: none; }
+.so-clip { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #000; }
+.so-media { position: absolute; left: 0; right: 0; top: 0; bottom: 0; display: grid; place-items: center; background: radial-gradient(circle at 50% 40%, var(--a), var(--a-low)); }
+.so-media iframe, .so-media > img { position: absolute; left: 0; top: 0; display: block; width: 100%; height: 100%; border: 0; object-fit: cover; }
+.so-media iframe { left: 2px; top: 2px; width: calc(100% - 4px); height: calc(100% - 4px); } /* Twitch's player stops after a second when anything touches it, even by a fraction of a pixel */
+.so-media > .so-still { animation: so-near 9s linear both; }
+@keyframes so-near { from { transform: scale(1); } to { transform: scale(1.12); } }
+.so-time { display: block; height: .22em; background: var(--a); transform: scaleX(0); transform-origin: 0 50%; }
+@keyframes so-time { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+.so-bar { position: relative; display: flex; align-items: center; gap: .9em; height: 5em; padding: 0 1.1em; }
+.so-face { position: relative; flex: none; display: grid; place-items: center; width: 3.4em; height: 3.4em; border-radius: 50%; overflow: hidden; background: var(--a); color: var(--on); box-shadow: 0 0 0 .14em var(--a-line); }
+.so-face::before { content: attr(data-first); font-size: 1.7em; font-weight: 800; }
+.so-face img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+.so-media .so-face { width: 12em; height: 12em; }
+.so-media .so-face::before { font-size: 6em; }
+.so-who { flex: 1 1 0; min-width: 0; }
+.so-name, .so-game { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.so-name { font-size: 1.65em; font-weight: 800; line-height: 1.2; }
+.so-game { opacity: .8; font-weight: 600; }
+.so-side { flex: none; max-width: 50%; display: grid; justify-items: end; gap: .45em; }
+.so-text { max-width: 100%; box-sizing: border-box; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: .35em .9em; border-radius: 2em; background: var(--a); color: var(--on); font-weight: 800; }
+.so-sign { font-size: .72em; font-weight: 600; opacity: .72; }
+
+.so[data-look="neon"] .so-clip { border-radius: .7em .7em 0 0; }
+.so[data-look="neon"] { border-radius: .7em; background: #100d1a; box-shadow: 0 0 0 .12em var(--a-line), 0 0 .5em .12em var(--a), 0 0 1.6em .2em var(--a-glow); width: 45.4em; }
+.so[data-look="clean"] { border-radius: .7em; overflow: hidden; background: #17151f; }
+.so[data-look="clean"] .so-face { box-shadow: none; }
+.so[data-look="rain"] { border-radius: .7em; overflow: hidden; background: linear-gradient(115deg, #26304e, #141829); }
+.so[data-look="rain"] .so-bar::before { content: ""; position: absolute; left: 0; right: 0; top: 0; bottom: 0; background: repeating-linear-gradient(97deg, transparent 0 1.9em, rgba(205, 224, 255, .16) 1.9em 1.96em, transparent 1.96em 3em); }
+.so[data-look="pixel"] { width: 46em; background: #1b1630; box-shadow: 0 -.25em 0 0 var(--a), 0 .25em 0 0 var(--a), -.25em 0 0 0 var(--a), .25em 0 0 0 var(--a); }
+.so[data-look="pixel"] .so-face, .so[data-look="pixel"] .so-text { border-radius: 0; }
+.so[data-look="tv"] { border-radius: 1.6em; padding: 1em 1em 0; background: #2b2320; box-shadow: inset 0 .12em 0 rgba(255, 255, 255, .18); }
+.so[data-look="tv"] .so-clip { border-radius: 1.1em; box-shadow: 0 0 0 .3em #14100f; }
+.so[data-look="tv"] .so-bar { padding: 0 .4em; }
+.so[data-look="big"] { background: #100e16; font-family: "Bricolage Grotesque", "Manrope", sans-serif; }
+.so[data-look="big"] .so-name { font-size: 2.2em; line-height: 1.05; text-transform: uppercase; }
+.so[data-look="big"] .so-face, .so[data-look="big"] .so-text { border-radius: 0; box-shadow: none; }
+.so[data-look="big"] .so-bar { border-left: .6em solid var(--a); }
+.so[data-look="palms"] { border: .22em solid transparent; border-radius: .8em; background: linear-gradient(100deg, #30124a, #621e5c) padding-box, linear-gradient(100deg, #6a2c8f, var(--a) 55%, #ffb25c) border-box; }
+.so[data-look="palms"] .so-clip { border-radius: .55em .55em 0 0; }
+.so[data-look="palms"] .so-text { background: linear-gradient(90deg, var(--a), #ffb25c); color: #2a0f33; }

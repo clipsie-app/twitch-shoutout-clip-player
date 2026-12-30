@@ -1,0 +1,21 @@
+/* The settings page. The overlay itself is in overlay.css (or player.html). */
+:root { color-scheme: dark; }
+body { margin: 0; background: #17151f; color: #fff; font: 17px/1.5 system-ui, sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+h1 { margin: 0; font-size: 32px; line-height: 1.15; font-weight: 600; }
+p { margin: 10px 0; color: #c9c5d6; }
+form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: end; margin: 24px 0; }
+label { font-size: 15px; color: #c9c5d6; }
+.wide { grid-column: 1 / -1; margin: 0; }
+input, select, button { box-sizing: border-box; width: 100%; height: 46px; padding: 0 14px; border: 1px solid #3a3747; border-radius: 10px; background: #1e1c28; color: #fff; font: inherit; }
+label input, label select { display: block; margin-top: 6px; }
+input[type=color] { padding: 5px; }
+button { width: auto; padding: 0 22px; cursor: pointer; }
+button.main { border-color: #c8194a; background: #c8194a; font-weight: 600; }
+button:disabled { opacity: .5; cursor: default; }
+:focus-visible { outline: 2px solid #ff7d9b; outline-offset: 2px; }
+.row { display: flex; gap: 8px; margin: 12px 0; }
+.row input { flex: 1; min-width: 0; }
+iframe { color-scheme: light; display: block; width: 100%; aspect-ratio: 1280 / 880; border: 0; background: repeating-conic-gradient(#24212f 0 25%, #1e1c28 0 50%) 0 0 / 28px 28px; }
+[hidden] { display: none !important; }
+@media (max-width: 560px) { form:not(.row) { grid-template-columns: 1fr; } }

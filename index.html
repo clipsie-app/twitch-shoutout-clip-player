@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Twitch shoutout clip player: settings</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Twitch shoutout clip player</h1>
+    <p>Somebody raids you, and one of their clips plays on your stream. Or type !so and a name.</p>
+
+    <form id="settings">
+      <label class="wide">Your Twitch channel<input id="channel" placeholder="twitch.tv/..." maxlength="80" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+      <label>Look<select id="look">
+        <option value="neon">Neon</option>
+        <option value="clean">Simple</option>
+        <option value="rain">Rainy window</option>
+        <option value="pixel">Pixel</option>
+        <option value="tv">Old TV</option>
+        <option value="big">Big type</option>
+        <option value="palms">Palm beach</option>
+      </select></label>
+      <label>Colour<input id="color" type="color" value="#ff3d7f"></label>
+      <label>On a raid<select id="raid"></select></label>
+      <label>Clip length<select id="longest"></select></label>
+      <label>Clips of games for adults (GTA, Call of Duty)<select id="adult"><option value="0">Show a picture of the clip</option><option value="1">Play the clip</option></select></label>
+      <label>Text<input id="text" value="Go follow!" maxlength="60" autocomplete="off"></label>
+      <p class="wide" id="once" hidden>Twitch asks once: type !so and a channel that plays GTA, right-click the source in OBS, choose Interact and click Start Watching.</p>
+    </form>
+
+    <iframe id="frame" title="Preview of the shoutout" allow="autoplay"></iframe>
+
+    <form id="try" class="row">
+      <input id="who" aria-label="Try it with a channel" placeholder="Try it with a channel" maxlength="80" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <button>Show</button>
+    </form>
+    <p id="message" role="status">In OBS: width 1280, height 880</p>
+
+    <div class="row">
+      <input id="url" readonly aria-label="Address for OBS" placeholder="Type your channel first">
+      <button id="copy" class="main" type="button" disabled>Copy</button>
+    </div>
+  </main>
+  <script type="module" src="js/setup.js"></script>
+</body>
+</html>
